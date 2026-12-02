@@ -193,6 +193,10 @@ table.dt .amber{color:var(--amber);font-weight:700;}
 .kpi:nth-child(2){animation-delay:.05s;}.kpi:nth-child(3){animation-delay:.1s;}
 .kpi:nth-child(4){animation-delay:.15s;}.kpi:nth-child(5){animation-delay:.2s;}
 .kpi:nth-child(6){animation-delay:.25s;}
+/* 月报专属：作业员排行改为 6 列（新增「综合分」列），覆盖共享 5 列布局 */
+.rank-row{grid-template-columns:30px 1fr 96px 78px 60px 70px;}
+.rank-row .score{color:var(--navy);font-weight:700;text-align:right;font-variant-numeric:tabular-nums;}
+.rank-row .bar-cell{min-width:0;}
 </style>
 </head>
 <body>
@@ -331,10 +335,10 @@ table.dt .amber{color:var(--amber);font-weight:700;}
   </div>
 <div class="grid-2-alt">
     <div class="card">
-      <div class="card-head"><span class="bar"></span><h3>二、作业员产量排行</h3><span class="sub">Top 10（共 49 人）</span></div>
+      <div class="card-head"><span class="bar"></span><h3>二、作业员综合绩效排行</h3><span class="sub">Top 10（共 49 人）· 综合分 = 60%产量 + 40%稳定UPH</span></div>
       <div class="card-body">
         <div class="rank-row" style="background:#eef3f9;font-size:11px;color:#8a97a8;font-weight:600;">
-          <div>#</div><div>姓名</div><div style="text-align:right;">月产量(件)</div><div style="text-align:right;">月工时(h)</div><div style="text-align:right;">UPH</div>
+          <div>#</div><div>姓名</div><div style="text-align:right;">月产量(件)</div><div style="text-align:right;">月工时(h)</div><div style="text-align:right;">UPH</div><div style="text-align:right;">综合分</div>
         </div>
         <div id="rankList"></div>
       </div>
@@ -362,7 +366,7 @@ const DATA = {
   weeks: {"labels": ["W40", "W41", "W42", "W43", "W44"], "ranges": ["10/1-10/4", "10/5-10/11", "10/12-10/18", "10/19-10/25", "10/26-10/31"], "days": [0, 6, 6, 6, 6], "output": [0, 168929, 178016, 152596, 116185], "hours": [0, 1392.43, 1404.41, 1021.15, 1069.52], "uph": [0, 121.3, 126.8, 149.4, 108.6], "bigLine": [0, 23046, 11205, 10845, 0], "smallLine": [0, 145883, 166811, 141751, 116185], "davg": [0, 28155, 29669, 25433, 19364]},
   daily: [{"d": "10/6", "qty": 26366, "big": 0, "small": 26366, "cum": 26366}, {"d": "10/7", "qty": 33604, "big": 0, "small": 33604, "cum": 59970}, {"d": "10/8", "qty": 40027, "big": 0, "small": 40027, "cum": 99997}, {"d": "10/9", "qty": 33822, "big": 5033, "small": 28789, "cum": 133819}, {"d": "10/10", "qty": 18552, "big": 9241, "small": 9311, "cum": 152371}, {"d": "10/11", "qty": 16558, "big": 8772, "small": 7786, "cum": 168929}, {"d": "10/12", "qty": 14132, "big": 1544, "small": 12588, "cum": 183061}, {"d": "10/13", "qty": 32084, "big": 1050, "small": 31034, "cum": 215145}, {"d": "10/14", "qty": 36183, "big": 0, "small": 36183, "cum": 251328}, {"d": "10/15", "qty": 32949, "big": 0, "small": 32949, "cum": 284277}, {"d": "10/16", "qty": 38914, "big": 0, "small": 38914, "cum": 323191}, {"d": "10/17", "qty": 23754, "big": 8611, "small": 15143, "cum": 346945}, {"d": "10/19", "qty": 28460, "big": 463, "small": 27997, "cum": 375405}, {"d": "10/20", "qty": 26686, "big": 0, "small": 26686, "cum": 402091}, {"d": "10/21", "qty": 27823, "big": 0, "small": 27823, "cum": 429914}, {"d": "10/22", "qty": 26824, "big": 0, "small": 26824, "cum": 456738}, {"d": "10/23", "qty": 28343, "big": 7541, "small": 20802, "cum": 485081}, {"d": "10/24", "qty": 14460, "big": 2841, "small": 11619, "cum": 499541}, {"d": "10/26", "qty": 12173, "big": 0, "small": 12173, "cum": 511714}, {"d": "10/27", "qty": 17562, "big": 0, "small": 17562, "cum": 529276}, {"d": "10/28", "qty": 28954, "big": 0, "small": 28954, "cum": 558230}, {"d": "10/29", "qty": 20195, "big": 0, "small": 20195, "cum": 578425}, {"d": "10/30", "qty": 19995, "big": 0, "small": 19995, "cum": 598420}, {"d": "10/31", "qty": 17306, "big": 0, "small": 17306, "cum": 615726}],
   models: [{"name": "C1121960WC", "cat": "大线", "batch": "2627506H", "qty": 1050, "hrs": 4.5, "uph": 233.3, "target": 100.0, "rate": 2.33}, {"name": "CA151910LC", "cat": "大线", "batch": "2630602H", "qty": 9074, "hrs": 76.2, "uph": 119.1, "target": 120.0, "rate": 0.99}, {"name": "CA151910WC", "cat": "大线", "batch": "2627509H", "qty": 17722, "hrs": 98.71, "uph": 179.5, "target": 100.0, "rate": 1.79}, {"name": "CB151810WC", "cat": "大线", "batch": "2623502H、2627505H", "qty": 17250, "hrs": 99.48, "uph": 173.4, "target": 140.0, "rate": 1.24}, {"name": "M55027380A", "cat": "小线", "batch": "2630505X", "qty": 44365, "hrs": 282.56, "uph": 157.0, "target": 140.0, "rate": 1.12}, {"name": "M63029250A", "cat": "小线", "batch": "2627502X、2630502X", "qty": 84466, "hrs": 605.1, "uph": 139.6, "target": 160.0, "rate": 0.87}, {"name": "M63029250a", "cat": "小线", "batch": "2630506X", "qty": 54140, "hrs": 342.72, "uph": 158.0, "target": 100.0, "rate": 1.58}, {"name": "M65029380A", "cat": "小线", "batch": "2627301X、2627501X、2630501X", "qty": 212716, "hrs": 1385.92, "uph": 153.5, "target": 150.0, "rate": 1.02}, {"name": "M6503038Bd", "cat": "小线", "batch": "2627102X、2627510S、2630104X、2630604S、2630607X", "qty": 100460, "hrs": 1406.46, "uph": 71.4, "target": 140.0, "rate": 0.51}, {"name": "M7303025Bd", "cat": "小线", "batch": "2630103X", "qty": 5573, "hrs": 42.4, "uph": 131.4, "target": 120.0, "rate": 1.09}, {"name": "S63029250a", "cat": "小线", "batch": "2617101X、2627503X", "qty": 33450, "hrs": 232.37, "uph": 144.0, "target": 90.0, "rate": 1.6}, {"name": "S65029380a", "cat": "小线", "batch": "2531401X", "qty": 1060, "hrs": 9.6, "uph": 110.4, "target": 150.0, "rate": 0.74}, {"name": "S67029500A", "cat": "小线", "batch": "2630507X", "qty": 34400, "hrs": 301.49, "uph": 114.1, "target": 140.0, "rate": 0.81}],
-  rank: [{"n": "曹鑫慧", "q": 33275, "h": 153.6, "u": 216.6}, {"n": "普天慧", "q": 29132, "h": 135.26, "u": 215.4}, {"n": "尚晓玲", "q": 22313, "h": 115.59, "u": 193.0}, {"n": "王明艳", "q": 12326, "h": 65.92, "u": 187.0}, {"n": "鲍倩楠", "q": 15857, "h": 86.84, "u": 182.6}, {"n": "刘晓艳", "q": 25173, "h": 141.82, "u": 177.5}, {"n": "陶聪维", "q": 5500, "h": 33.93, "u": 162.1}, {"n": "邓香", "q": 2069, "h": 12.93, "u": 160.0}, {"n": "王海丽", "q": 7044, "h": 44.15, "u": 159.5}, {"n": "程彤", "q": 9173, "h": 57.99, "u": 158.2}],
+  rank: [{"n": "曹鑫慧", "q": 33275, "h": 153.6, "u": 216.6, "s": 100.0, "au": 216.6}, {"n": "普天慧", "q": 29132, "h": 135.26, "u": 215.4, "s": 92.3, "au": 215.4}, {"n": "刘晓艳", "q": 25173, "h": 141.82, "u": 177.5, "s": 78.2, "au": 177.5}, {"n": "尚晓玲", "q": 22313, "h": 115.59, "u": 193.0, "s": 75.9, "au": 193.0}, {"n": "张曼", "q": 21795, "h": 154.1, "u": 141.4, "s": 65.4, "au": 141.4}, {"n": "李瑶", "q": 20198, "h": 132.6, "u": 152.3, "s": 64.5, "au": 152.3}, {"n": "宋雨晓", "q": 21020, "h": 146.69, "u": 143.3, "s": 64.4, "au": 143.3}, {"n": "鲍倩楠", "q": 15857, "h": 86.84, "u": 182.6, "s": 62.3, "au": 182.6}, {"n": "管仙仙", "q": 18080, "h": 121.91, "u": 148.3, "s": 60.0, "au": 148.3}, {"n": "周雨乐", "q": 18869, "h": 134.35, "u": 140.4, "s": 60.0, "au": 140.4}],
   materials: [{"mat": "品牌标签", "inp": 2970, "rate": 0.8865, "bad_in": 331, "bad_op": 6, "bad_mac": 0, "warn": true}, {"mat": "固定环", "inp": 9137, "rate": 0.9931, "bad_in": 63, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "塞管", "inp": 37242, "rate": 0.9969, "bad_in": 116, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "套管针", "inp": 550620, "rate": 0.9727, "bad_in": 14859, "bad_op": 176, "bad_mac": 0, "warn": false}, {"mat": "海绵", "inp": 584954, "rate": 0.9818, "bad_in": 10620, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "纸塑袋", "inp": 296838, "rate": 0.978, "bad_in": 6441, "bad_op": 90, "bad_mac": 0, "warn": false}, {"mat": "纸盒", "inp": 6571, "rate": 0.9703, "bad_in": 195, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "纸箱", "inp": 78, "rate": 0.9231, "bad_in": 6, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "铝箔袋", "inp": 43143, "rate": 0.9581, "bad_in": 1683, "bad_op": 123, "bad_mac": 0, "warn": false}]
 };
 const DAILY = DATA.daily;
@@ -540,19 +544,21 @@ document.getElementById('modelTotalHours').textContent = mTH.toFixed(2);
 document.getElementById('modelTotalUPH').textContent = (mTH ? (mTQ/mTH).toFixed(1) : '0');
 
 
-/* ---------- 作业员排行 ---------- */
+/* ---------- 月报专属作业员综合绩效排行（6列：含综合分） ---------- */
 const rankList = document.getElementById('rankList');
 const rankMax = Math.max(...RANK.map(r => r.q));
 RANK.forEach((r, i) => {
   const w = (r.q / rankMax * 100).toFixed(1);
   const uphColor = r.u >= 220 ? C.green : (r.u >= 180 ? C.blue : C.amber);
+  const scoreColor = r.s >= 80 ? C.green : (r.s >= 60 ? C.blue : C.amber);
   const div = document.createElement('div');
   div.className = `rank-row ${i < 3 ? 'r' + (i + 1) : ''}`;
   div.innerHTML = `<div class="rk">${i + 1}</div>
     <div class="name">${r.n}</div>
     <div class="bar-cell"><div class="track"><div class="fill" style="width:${w}%"></div></div><span class="v">${Number(r.q).toLocaleString()}</span></div>
     <div class="v">${Number(r.h).toFixed(2)}</div>
-    <div class="uph" style="color:${uphColor}">${Number(r.u).toFixed(1)}</div>`;
+    <div class="uph" style="color:${uphColor}">${Number(r.u).toFixed(1)}</div>
+    <div class="score" style="color:${scoreColor}">${Number(r.s).toFixed(1)}</div>`;
   rankList.appendChild(div);
 });
 
