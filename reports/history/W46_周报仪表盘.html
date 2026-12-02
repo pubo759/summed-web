@@ -120,7 +120,8 @@ table.dt .amber{color:var(--amber);font-weight:700;}
 .pbar .num{font-size:11px;font-weight:700;min-width:42px;text-align:right;}
 
 /* 作业员排名条 */
-.rank-row{display:grid;grid-template-columns:34px 1fr 100px 90px 70px;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12px;}
+.rank-row{display:grid;grid-template-columns:30px 1fr 96px 78px 60px 70px;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12px;}
+.rank-row .score{color:var(--navy);font-weight:700;text-align:right;font-variant-numeric:tabular-nums;}
 .rank-row:last-child{border-bottom:none;}
 .rank-row .rk{width:26px;height:26px;border-radius:50%;background:#eef1f5;color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;}
 .rank-row.r1 .rk{background:linear-gradient(135deg,#f4c542,#e0a020);color:#fff;box-shadow:0 2px 6px rgba(224,160,32,.45);}
@@ -214,7 +215,7 @@ table.dt .amber{color:var(--amber);font-weight:700;}
   <div class="eyebrow">WEEKLY PRODUCTION DASHBOARD</div>
   <h1>第46周 · 生产周报仪表盘</h1>
   <div class="meta">
-    <div class="item"><span class="k">统计周期</span><span class="v">2026-11-09 至 2026-11-15</span></div><div class="sep"></div><div class="item"><span class="k">车间</span><span class="v">净化车间</span></div><div class="sep"></div><div class="item"><span class="k">工序</span><span class="v">组装</span></div><div class="sep"></div><div class="item"><span class="k">型号数</span><span class="v">5</span></div><div class="sep"></div><div class="item"><span class="k">参与人数</span><span class="v">24</span></div><div class="sep"></div><div class="item"><span class="k">生成日期</span><span class="v">2026-11-19</span></div>
+    <div class="item"><span class="k">统计周期</span><span class="v">2026-11-09 至 2026-11-15</span></div><div class="sep"></div><div class="item"><span class="k">车间</span><span class="v">净化车间</span></div><div class="sep"></div><div class="item"><span class="k">工序</span><span class="v">组装</span></div><div class="sep"></div><div class="item"><span class="k">型号数</span><span class="v">5</span></div><div class="sep"></div><div class="item"><span class="k">参与人数</span><span class="v">24</span></div><div class="sep"></div><div class="item"><span class="k">生成日期</span><span class="v">2026-12-02</span></div>
   </div>
   <div class="stamp">
     <div class="big">W46</div>
@@ -334,10 +335,10 @@ table.dt .amber{color:var(--amber);font-weight:700;}
   </div>
 <div class="grid-2-alt">
     <div class="card">
-      <div class="card-head"><span class="bar"></span><h3>二、作业员本周产量排行</h3><span class="sub">Top 10（共 24 人）</span></div>
+      <div class="card-head"><span class="bar"></span><h3>二、作业员本周综合绩效排行</h3><span class="sub">Top 10（共 24 人）· 综合分 = 60%产量 + 40%稳定UPH</span></div>
       <div class="card-body">
         <div class="rank-row" style="background:#eef3f9;font-size:11px;color:var(--muted);font-weight:600;">
-          <div>#</div><div>姓名</div><div style="text-align:right;">产量(个)</div><div style="text-align:right;">工时(h)</div><div style="text-align:right;">UPH</div>
+          <div>#</div><div>姓名</div><div style="text-align:right;">产量(个)</div><div style="text-align:right;">工时(h)</div><div style="text-align:right;">UPH</div><div style="text-align:right;">综合分</div>
         </div>
         <div id="rankList"></div>
       </div>
@@ -363,7 +364,7 @@ table.dt .amber{color:var(--amber);font-weight:700;}
 const TREND = {"labels": ["W41", "W42", "W43", "W44", "W45", "W46"], "output": [168929, 178016, 152596, 116185, 40557, 56011], "hours": [1392.43, 1404.41, 1021.15, 1069.52, 177.77, 355.44], "people": [48, 41, 34, 34, 10, 24], "uph": [121.3, 126.8, 149.4, 108.6, 228.1, 157.6]};
 const MODELS = [{"name": "C2212160Lc", "batch": "2628306H", "qty": 4200, "hrs": 74.29, "uph": 56.5, "target": 92.2, "rate": 0.61}, {"name": "CB151810LC", "batch": "2630601H", "qty": 2200, "hrs": 14.52, "uph": 151.5, "target": 180.0, "rate": 0.84}, {"name": "CB151810WC", "batch": "2630102H、2630603U", "qty": 14178, "hrs": 79.7, "uph": 177.9, "target": 183.3, "rate": 0.97}, {"name": "M65029380A", "batch": "2627301X", "qty": 24275, "hrs": 98.97, "uph": 245.3, "target": 240.3, "rate": 1.02}, {"name": "S65029380A", "batch": "2630606X", "qty": 11158, "hrs": 87.96, "uph": 126.9, "target": 100.0, "rate": 1.27}];
 const DAILY = [{"d": "11/9 周一", "qty": 5080, "ppl": 0, "cum": 5080}, {"d": "11/10 周二", "qty": 9014, "ppl": 0, "cum": 14094}, {"d": "11/11 周三", "qty": 16431, "ppl": 0, "cum": 30525}, {"d": "11/12 周四", "qty": 10128, "ppl": 0, "cum": 40653}, {"d": "11/13 周五", "qty": 1643, "ppl": 0, "cum": 42296}, {"d": "11/14 周六", "qty": 13715, "ppl": 0, "cum": 56011}];
-const RANK = [{"n": "鲍倩楠", "q": 2339, "h": 10.0, "u": 233.9}, {"n": "曹鑫慧", "q": 6412, "h": 30.5, "u": 210.2}, {"n": "李文敏", "q": 2843, "h": 14.0, "u": 203.1}, {"n": "陶聪维", "q": 2819, "h": 14.0, "u": 201.4}, {"n": "杨友琴", "q": 5425, "h": 30.5, "u": 177.9}, {"n": "普天慧", "q": 6717, "h": 37.83, "u": 177.6}, {"n": "邓香", "q": 946, "h": 5.5, "u": 172.0}, {"n": "李瑶", "q": 1223, "h": 7.33, "u": 166.8}, {"n": "王明艳", "q": 5962, "h": 37.83, "u": 157.6}, {"n": "王倩倩", "q": 5951, "h": 37.83, "u": 157.3}];
+const RANK = [{"n": "曹鑫慧", "q": 6412, "h": 30.5, "u": 210.2, "s": 93.2, "au": 210.2}, {"n": "普天慧", "q": 6717, "h": 37.83, "u": 177.6, "s": 90.4, "au": 177.6}, {"n": "王明艳", "q": 5962, "h": 37.83, "u": 157.6, "s": 80.2, "au": 157.6}, {"n": "王倩倩", "q": 5951, "h": 37.83, "u": 157.3, "s": 80.1, "au": 157.3}, {"n": "杨友琴", "q": 5425, "h": 30.5, "u": 177.9, "s": 78.9, "au": 177.9}, {"n": "鲍倩楠", "q": 2339, "h": 10.0, "u": 233.9, "s": 60.9, "au": 233.9}, {"n": "李文敏", "q": 2843, "h": 14.0, "u": 203.1, "s": 60.1, "au": 203.1}, {"n": "陶聪维", "q": 2819, "h": 14.0, "u": 201.4, "s": 59.6, "au": 201.4}, {"n": "李瑶", "q": 1223, "h": 7.33, "u": 166.8, "s": 39.5, "au": 166.8}, {"n": "邓香", "q": 946, "h": 5.5, "u": 172.0, "s": 37.9, "au": 172.0}];
 const YIELDS = [{"mat": "固定环", "inp": 6450, "rate": 0.9943, "bad_in": 37, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "塞管", "inp": 14441, "rate": 0.983, "bad_in": 246, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "套管针", "inp": 60546, "rate": 0.9961, "bad_in": 229, "bad_op": 10, "bad_mac": 0, "warn": false}, {"mat": "海绵", "inp": 36483, "rate": 0.9789, "bad_in": 770, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "纸塑袋", "inp": 36908, "rate": 0.9768, "bad_in": 842, "bad_op": 14, "bad_mac": 0, "warn": false}, {"mat": "纸盒", "inp": 2365, "rate": 0.9937, "bad_in": 13, "bad_op": 2, "bad_mac": 0, "warn": false}, {"mat": "纸箱", "inp": 24, "rate": 1.0, "bad_in": 0, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "铝箔袋", "inp": 9821, "rate": 0.9703, "bad_in": 232, "bad_op": 57, "bad_mac": 3, "warn": false}];
 window.SPARK_DATA = [[168929, 178016, 152596, 116185, 40557, 56011], [1392.43, 1404.41, 1021.15, 1069.52, 177.77, 355.44], [56011, 56011, 56011, 56011, 56011, 56011], [48, 41, 34, 34, 10, 24], [168929, 178016, 152596, 116185, 40557, 56011], [1392.43, 1404.41, 1021.15, 1069.52, 177.77, 355.44]];
 
@@ -503,19 +504,21 @@ document.getElementById('modelTotalHours').textContent = mTH.toFixed(2);
 document.getElementById('modelTotalUPH').textContent = (mTH ? (mTQ/mTH).toFixed(1) : '0');
 
 
-/* ---------- 作业员排行 ---------- */
+/* ---------- 作业员综合绩效排行 ---------- */
 const rankList = document.getElementById('rankList');
 const rankMax = Math.max(...RANK.map(r => r.q));
 RANK.forEach((r, i) => {
   const w = (r.q / rankMax * 100).toFixed(1);
   const uphColor = r.u >= 220 ? C.green : (r.u >= 180 ? C.blue : C.amber);
+  const scoreColor = r.s >= 80 ? C.green : (r.s >= 60 ? C.blue : C.amber);
   const div = document.createElement('div');
   div.className = `rank-row ${i < 3 ? 'r' + (i + 1) : ''}`;
   div.innerHTML = `<div class="rk">${i + 1}</div>
     <div class="name">${r.n}</div>
     <div class="bar-cell"><div class="track"><div class="fill" style="width:${w}%"></div></div><span class="v">${Number(r.q).toLocaleString()}</span></div>
     <div class="v">${Number(r.h).toFixed(2)}</div>
-    <div class="uph" style="color:${uphColor}">${Number(r.u).toFixed(1)}</div>`;
+    <div class="uph" style="color:${uphColor}">${Number(r.u).toFixed(1)}</div>
+    <div class="score" style="color:${scoreColor}">${Number(r.s).toFixed(1)}</div>`;
   rankList.appendChild(div);
 });
 
