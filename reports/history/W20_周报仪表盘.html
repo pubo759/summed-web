@@ -120,7 +120,8 @@ table.dt .amber{color:var(--amber);font-weight:700;}
 .pbar .num{font-size:11px;font-weight:700;min-width:42px;text-align:right;}
 
 /* 作业员排名条 */
-.rank-row{display:grid;grid-template-columns:34px 1fr 100px 90px 70px;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12px;}
+.rank-row{display:grid;grid-template-columns:30px 1fr 96px 78px 60px 70px;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12px;}
+.rank-row .score{color:var(--navy);font-weight:700;text-align:right;font-variant-numeric:tabular-nums;}
 .rank-row:last-child{border-bottom:none;}
 .rank-row .rk{width:26px;height:26px;border-radius:50%;background:#eef1f5;color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;}
 .rank-row.r1 .rk{background:linear-gradient(135deg,#f4c542,#e0a020);color:#fff;box-shadow:0 2px 6px rgba(224,160,32,.45);}
@@ -133,17 +134,23 @@ table.dt .amber{color:var(--amber);font-weight:700;}
 .rank-row .v{text-align:right;font-variant-numeric:tabular-nums;}
 .rank-row .uph{color:var(--blue);font-weight:700;text-align:right;font-variant-numeric:tabular-nums;}
 
-/* 良率行 */
-.yield-row{display:grid;grid-template-columns:30px 1.4fr 70px 1fr 60px;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--line);font-size:12px;}
+/* 良率行：原5列 + 来料/人为/机器 三列分类良率 */
+.yield-row{display:grid;grid-template-columns:26px minmax(78px,1.1fr) 60px minmax(76px,.9fr) 50px 50px 50px 50px;gap:6px;align-items:center;padding:10px;border-bottom:1px solid var(--line);font-size:12px;}
 .yield-row:last-child{border-bottom:none;}
 .yield-row .idx{color:var(--muted);font-weight:600;text-align:center;}
-.yield-row .mat{font-weight:600;color:var(--navy);}
+.yield-row .mat{font-weight:600;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .yield-row .mat.warn{color:var(--red);}
 .yield-row .inp{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);}
 .yield-row .ybar{display:flex;align-items:center;gap:6px;}
 .yield-row .ybar .track{flex:1;height:9px;background:#eef1f5;border-radius:5px;overflow:hidden;}
 .yield-row .ybar .fill{height:100%;border-radius:5px;}
 .yield-row .ypct{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;}
+.yield-row .cy{text-align:right;font-variant-numeric:tabular-nums;font-size:11px;font-weight:600;white-space:nowrap;line-height:1.15;cursor:help;}
+.yield-row .cy small{display:block;font-size:9px;font-weight:400;color:var(--muted);line-height:1.1;}
+.yield-row .cy.in{color:#2E6DA4;}
+.yield-row .cy.op{color:#c07a1e;}
+.yield-row .cy.mac{color:#7a5be0;}
+.yield-row .cy.hot{color:var(--red);font-weight:700;}
 
 /* 警示条 */
 .alert{background:#fde8ea;border-left:4px solid var(--red);border-radius:8px;padding:10px 14px;font-size:12px;color:#7a1a22;display:flex;align-items:center;gap:8px;margin-top:12px;}
@@ -208,7 +215,7 @@ table.dt .amber{color:var(--amber);font-weight:700;}
   <div class="eyebrow">WEEKLY PRODUCTION DASHBOARD</div>
   <h1>第20周 · 生产周报仪表盘</h1>
   <div class="meta">
-    <div class="item"><span class="k">统计周期</span><span class="v">2026-05-11 至 2026-05-16</span></div><div class="sep"></div><div class="item"><span class="k">车间</span><span class="v">净化车间</span></div><div class="sep"></div><div class="item"><span class="k">工序</span><span class="v">组装</span></div><div class="sep"></div><div class="item"><span class="k">型号数</span><span class="v">10</span></div><div class="sep"></div><div class="item"><span class="k">参与人数</span><span class="v">23</span></div><div class="sep"></div><div class="item"><span class="k">生成日期</span><span class="v">2026-08-17</span></div>
+    <div class="item"><span class="k">统计周期</span><span class="v">2026-05-11 至 2026-05-16</span></div><div class="sep"></div><div class="item"><span class="k">车间</span><span class="v">净化车间</span></div><div class="sep"></div><div class="item"><span class="k">工序</span><span class="v">组装</span></div><div class="sep"></div><div class="item"><span class="k">型号数</span><span class="v">10</span></div><div class="sep"></div><div class="item"><span class="k">参与人数</span><span class="v">23</span></div><div class="sep"></div><div class="item"><span class="k">生成日期</span><span class="v">2026-12-02</span></div>
   </div>
   <div class="stamp">
     <div class="big">W20</div>
@@ -328,21 +335,25 @@ table.dt .amber{color:var(--amber);font-weight:700;}
   </div>
 <div class="grid-2-alt">
     <div class="card">
-      <div class="card-head"><span class="bar"></span><h3>二、作业员本周产量排行</h3><span class="sub">Top 10（共 23 人）</span></div>
+      <div class="card-head"><span class="bar"></span><h3>二、作业员本周综合绩效排行</h3><span class="sub">Top 10（共 23 人）· 综合分 = 60%产量 + 40%稳定UPH</span></div>
       <div class="card-body">
         <div class="rank-row" style="background:#eef3f9;font-size:11px;color:var(--muted);font-weight:600;">
-          <div>#</div><div>姓名</div><div style="text-align:right;">产量(个)</div><div style="text-align:right;">工时(h)</div><div style="text-align:right;">UPH</div>
+          <div>#</div><div>姓名</div><div style="text-align:right;">产量(个)</div><div style="text-align:right;">工时(h)</div><div style="text-align:right;">UPH</div><div style="text-align:right;">综合分</div>
         </div>
         <div id="rankList"></div>
       </div>
     </div>
     <div class="card">
-      <div class="card-head"><span class="bar"></span><h3>三、物料良率汇总</h3><span class="sub">投料 / 工序良率</span></div>
+      <div class="card-head"><span class="bar"></span><h3>三、物料良率汇总</h3><span class="sub">总良率 / 三类分类良率</span></div>
       <div class="card-body">
         <div class="yield-row" style="background:#eef3f9;font-size:11px;color:var(--muted);font-weight:600;">
-          <div>#</div><div>物料</div><div style="text-align:right;">投料数</div><div>工序良率</div><div style="text-align:right;">%</div>
+          <div>#</div><div>物料</div><div style="text-align:right;">投料数</div><div>工序良率</div><div style="text-align:right;">总良率</div>
+          <div style="text-align:right;color:#2E6DA4;" title="分类良率 = 1 − 来料不良数 ÷ 投料数">来料</div>
+          <div style="text-align:right;color:#c07a1e;" title="分类良率 = 1 − 人为不良数 ÷ 投料数">人为</div>
+          <div style="text-align:right;color:#7a5be0;" title="分类良率 = 1 − 机器不良数 ÷ 投料数">机器</div>
         </div>
         <div id="yieldList"></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:8px;line-height:1.5;">分类良率 = 1 − 该类不良数 ÷ 投料数（单一归因口径）；数字下方灰字为该类不良个数。</div>
         <div id="alertBox"></div>
       </div>
     </div>
@@ -353,7 +364,7 @@ table.dt .amber{color:var(--amber);font-weight:700;}
 const TREND = {"labels": ["W20"], "output": [143131], "hours": [763.2], "people": [23], "uph": [187.5]};
 const MODELS = [{"name": "C1121960WC(H)", "batch": "2617103H", "qty": 1800, "hrs": 8.52, "uph": 211.3, "target": 220.0, "rate": 0.96}, {"name": "C2122060Lc(H)", "batch": "2613502H", "qty": 2400, "hrs": 16.5, "uph": 145.5, "target": 220.0, "rate": 0.66}, {"name": "CA151910WC(H)", "batch": "2616303H", "qty": 1700, "hrs": 7.98, "uph": 213.0, "target": 220.0, "rate": 0.97}, {"name": "CB151810WC(H)", "batch": "2616302H", "qty": 9200, "hrs": 46.38, "uph": 198.4, "target": 220.0, "rate": 0.9}, {"name": "CB151810WC(U)", "batch": "2551403X", "qty": 40, "hrs": 0.17, "uph": 235.3, "target": 220.0, "rate": 1.07}, {"name": "M55027380A", "batch": "2550201X、2618303X", "qty": 24324, "hrs": 112.66, "uph": 215.9, "target": 220.0, "rate": 0.98}, {"name": "M55027380a", "batch": "2618306X", "qty": 20200, "hrs": 103.5, "uph": 195.2, "target": 220.0, "rate": 0.89}, {"name": "M65029380A", "batch": "2618302X", "qty": 46386, "hrs": 223.39, "uph": 207.6, "target": 220.0, "rate": 0.94}, {"name": "S55027380A", "batch": "2618304X", "qty": 20200, "hrs": 115.45, "uph": 175.0, "target": 220.0, "rate": 0.8}, {"name": "S67029500a", "batch": "2618305X", "qty": 16880, "hrs": 128.65, "uph": 131.2, "target": 220.0, "rate": 0.6}];
 const DAILY = [{"d": "5/11 周一", "qty": 17045, "ppl": 0, "cum": 17045}, {"d": "5/12 周二", "qty": 24698, "ppl": 0, "cum": 41743}, {"d": "5/13 周三", "qty": 29281, "ppl": 0, "cum": 71024}, {"d": "5/14 周四", "qty": 22592, "ppl": 0, "cum": 93616}, {"d": "5/15 周五", "qty": 27013, "ppl": 0, "cum": 120629}, {"d": "5/16 周六", "qty": 22502, "ppl": 0, "cum": 143131}];
-const RANK = [{"n": "曹馨慧", "q": 9382, "h": 38.5, "u": 243.7}, {"n": "王倩倩", "q": 8443, "h": 38.5, "u": 219.3}, {"n": "普天慧", "q": 8111, "h": 38.67, "u": 209.7}, {"n": "王明艳", "q": 7956, "h": 38.5, "u": 206.6}, {"n": "鲍倩楠", "q": 7757, "h": 38.67, "u": 200.6}, {"n": "刘娟", "q": 8049, "h": 41.16, "u": 195.6}, {"n": "陶聪维", "q": 5044, "h": 26.01, "u": 193.9}, {"n": "芦悦", "q": 7863, "h": 40.57, "u": 193.8}, {"n": "刘晓艳", "q": 7820, "h": 40.57, "u": 192.8}, {"n": "兰琴", "q": 6453, "h": 33.82, "u": 190.8}];
+const RANK = [{"n": "曹馨慧", "q": 9382, "h": 38.5, "u": 243.7, "s": 100.0, "au": 243.7}, {"n": "王倩倩", "q": 8443, "h": 38.5, "u": 219.3, "s": 90.0, "au": 219.3}, {"n": "普天慧", "q": 8111, "h": 38.67, "u": 209.7, "s": 86.3, "au": 209.7}, {"n": "王明艳", "q": 7956, "h": 38.5, "u": 206.6, "s": 84.8, "au": 206.6}, {"n": "刘娟", "q": 8049, "h": 41.16, "u": 195.6, "s": 83.6, "au": 195.6}, {"n": "鲍倩楠", "q": 7757, "h": 38.67, "u": 200.6, "s": 82.5, "au": 200.6}, {"n": "芦悦", "q": 7863, "h": 40.57, "u": 193.8, "s": 82.1, "au": 193.8}, {"n": "刘晓艳", "q": 7820, "h": 40.57, "u": 192.8, "s": 81.6, "au": 192.8}, {"n": "许正萍", "q": 7265, "h": 38.67, "u": 187.9, "s": 77.3, "au": 187.9}, {"n": "尚晓玲", "q": 6892, "h": 38.67, "u": 178.2, "s": 73.3, "au": 178.2}];
 const YIELDS = [{"mat": "固定环", "inp": 2413, "rate": 0.9946, "bad_in": 13, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "塞管", "inp": 12720, "rate": 0.9984, "bad_in": 20, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "套管针", "inp": 141304, "rate": 0.9973, "bad_in": 357, "bad_op": 30, "bad_mac": 0, "warn": false}, {"mat": "海绵", "inp": 132181, "rate": 0.9817, "bad_in": 2420, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "纸塑袋", "inp": 57226, "rate": 0.9701, "bad_in": 739, "bad_op": 15, "bad_mac": 956, "warn": false}, {"mat": "纸盒", "inp": 243, "rate": 0.8395, "bad_in": 39, "bad_op": 0, "bad_mac": 0, "warn": true}, {"mat": "纸箱", "inp": 54, "rate": 0.963, "bad_in": 2, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "铝箔袋", "inp": 6993, "rate": 0.8059, "bad_in": 1336, "bad_op": 21, "bad_mac": 0, "warn": true}];
 window.SPARK_DATA = [[143131], [763.2], [143131], [23], [143131], [763.2]];
 
@@ -461,7 +472,7 @@ new Chart(document.getElementById('yieldChart'), {
   },
   options:{
     indexAxis:'y', responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{display:false}, tooltip:{ backgroundColor:'rgba(26,58,92,.95)', padding:10, cornerRadius:6, callbacks:{label:c=>` 良率 ${c.parsed.x.toFixed(2)}%`} } },
+    plugins:{ legend:{display:false}, tooltip:{ backgroundColor:'rgba(26,58,92,.95)', padding:10, cornerRadius:6, callbacks:{ label:function(c){ var y=yieldSorted[c.dataIndex]; return ' 总良率 ' + c.parsed.x.toFixed(2) + '%  |  来料 ' + (y.bad_in||0) + ' / 人为 ' + (y.bad_op||0) + ' / 机器 ' + (y.bad_mac||0); } } } },
     scales:{ x:{min:(Math.min(...yieldSorted.map(y=>y.rate*100))>=80?80:0), max:100, grid:{color:C.grid}, ticks:{callback:v=>v+'%'}}, y:{grid:{display:false}} }
   }
 });
@@ -493,19 +504,21 @@ document.getElementById('modelTotalHours').textContent = mTH.toFixed(2);
 document.getElementById('modelTotalUPH').textContent = (mTH ? (mTQ/mTH).toFixed(1) : '0');
 
 
-/* ---------- 作业员排行 ---------- */
+/* ---------- 作业员综合绩效排行 ---------- */
 const rankList = document.getElementById('rankList');
 const rankMax = Math.max(...RANK.map(r => r.q));
 RANK.forEach((r, i) => {
   const w = (r.q / rankMax * 100).toFixed(1);
   const uphColor = r.u >= 220 ? C.green : (r.u >= 180 ? C.blue : C.amber);
+  const scoreColor = r.s >= 80 ? C.green : (r.s >= 60 ? C.blue : C.amber);
   const div = document.createElement('div');
   div.className = `rank-row ${i < 3 ? 'r' + (i + 1) : ''}`;
   div.innerHTML = `<div class="rk">${i + 1}</div>
     <div class="name">${r.n}</div>
     <div class="bar-cell"><div class="track"><div class="fill" style="width:${w}%"></div></div><span class="v">${Number(r.q).toLocaleString()}</span></div>
     <div class="v">${Number(r.h).toFixed(2)}</div>
-    <div class="uph" style="color:${uphColor}">${Number(r.u).toFixed(1)}</div>`;
+    <div class="uph" style="color:${uphColor}">${Number(r.u).toFixed(1)}</div>
+    <div class="score" style="color:${scoreColor}">${Number(r.s).toFixed(1)}</div>`;
   rankList.appendChild(div);
 });
 
@@ -519,13 +532,26 @@ YIELDS.forEach((y, i) => {
   const barColor = warn ? C.red : (p >= 99 ? C.green : (p >= 97 ? C.mid : '#e0a020'));
   const txtColor = warn ? C.red : (p >= 99 ? C.green : (p >= 97 ? C.mid : C.amber));
   const barW = p < 80 ? Math.max(5, p.toFixed(1)) : Math.max(2, ((y.rate - 0.8) / 0.2 * 100).toFixed(1));
+  /* 分类良率 = 1 - 该类不良数 / 投料数；灰字小数为该类不良数 */
+  const inp = Number(y.inp) || 0;
+  const cats = [
+    {k:'in',  label:'来料', n:Number(y.bad_in)  || 0},
+    {k:'op',  label:'人为', n:Number(y.bad_op)  || 0},
+    {k:'mac', label:'机器', n:Number(y.bad_mac) || 0}
+  ];
+  const cyHtml = cats.map(c => {
+    const r = inp > 0 ? Math.max(0, 1 - c.n / inp) : 1;
+    const hot = inp > 0 && (c.n / inp) >= 0.01;
+    const cp = (r * 100).toFixed(2);
+    return `<div class="cy ${c.k}${hot ? ' hot' : ''}" title="${c.label}不良 ${c.n} 个 / 投料 ${inp.toLocaleString()} → 分类良率 ${cp}%">${cp}%<small>${c.n}</small></div>`;
+  }).join('');
   const div = document.createElement('div');
   div.className = 'yield-row';
   div.innerHTML = `<div class="idx">${i + 1}</div>
     <div class="mat ${warn ? 'warn' : ''}">${y.mat}</div>
     <div class="inp">${Number(y.inp).toLocaleString()}</div>
     <div class="ybar"><div class="track"><div class="fill" style="width:${barW}%;background:${barColor}"></div></div></div>
-    <div class="ypct" style="color:${txtColor}">${pct}%</div>`;
+    <div class="ypct" style="color:${txtColor}">${pct}%</div>${cyHtml}`;
   yieldList.appendChild(div);
 });
 
