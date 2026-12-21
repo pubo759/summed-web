@@ -215,7 +215,7 @@ table.dt .amber{color:var(--amber);font-weight:700;}
   <div class="eyebrow">WEEKLY PRODUCTION DASHBOARD</div>
   <h1>第51周 · 生产周报仪表盘</h1>
   <div class="meta">
-    <div class="item"><span class="k">统计周期</span><span class="v">2026-12-14 至 2026-12-20</span></div><div class="sep"></div><div class="item"><span class="k">车间</span><span class="v">净化车间</span></div><div class="sep"></div><div class="item"><span class="k">工序</span><span class="v">组装</span></div><div class="sep"></div><div class="item"><span class="k">型号数</span><span class="v">3</span></div><div class="sep"></div><div class="item"><span class="k">参与人数</span><span class="v">27</span></div><div class="sep"></div><div class="item"><span class="k">生成日期</span><span class="v">2026-12-21</span></div>
+    <div class="item"><span class="k">统计周期</span><span class="v">2026-12-14 至 2026-12-20</span></div><div class="sep"></div><div class="item"><span class="k">车间</span><span class="v">净化车间</span></div><div class="sep"></div><div class="item"><span class="k">工序</span><span class="v">组装</span></div><div class="sep"></div><div class="item"><span class="k">型号数</span><span class="v">4</span></div><div class="sep"></div><div class="item"><span class="k">参与人数</span><span class="v">27</span></div><div class="sep"></div><div class="item"><span class="k">生成日期</span><span class="v">2026-12-21</span></div>
   </div>
   <div class="stamp">
     <div class="big">W51</div>
@@ -225,31 +225,31 @@ table.dt .amber{color:var(--amber);font-weight:700;}
 <div class="kpi-grid">
 <div class="kpi k-output">
   <div class="label"><span class="ico" style="background:linear-gradient(135deg,#2E6DA4,#3A7ABF)">📦</span>累计产量</div>
-  <div class="value">135,151</div>
+  <div class="value">161,984</div>
   <div class="unit">个</div>
   <div class="trend">
     <span class="vs">上周 128,485</span>
-    <span class="delta up">▲ +5.2%</span>
+    <span class="delta up">▲ +26.1%</span>
   </div>
   <canvas class="spark" id="sp0"></canvas>
 </div>
 <div class="kpi k-hours">
   <div class="label"><span class="ico" style="background:linear-gradient(135deg,#7a5be0,#9b7fee)">⏱</span>累计工时</div>
-  <div class="value">715.77</div>
+  <div class="value">890.32</div>
   <div class="unit">h</div>
   <div class="trend">
     <span class="vs">上周 815.00</span>
-    <span class="delta down">▼ 12.2%</span>
+    <span class="delta up">▲ +9.2%</span>
   </div>
   <canvas class="spark" id="sp1"></canvas>
 </div>
 <div class="kpi k-days">
   <div class="label"><span class="ico" style="background:linear-gradient(135deg,#1A3A5C,#2E6DA4)">📅</span>生产天数</div>
-  <div class="value">5</div>
+  <div class="value">6</div>
   <div class="unit">天</div>
   <div class="trend">
     <span class="vs">上周 6</span>
-    <span class="delta down">▼ 16.7%</span>
+    <span class="delta flat">持平</span>
   </div>
   <canvas class="spark" id="sp2"></canvas>
 </div>
@@ -265,21 +265,21 @@ table.dt .amber{color:var(--amber);font-weight:700;}
 </div>
 <div class="kpi k-davg">
   <div class="label"><span class="ico" style="background:linear-gradient(135deg,#2a9d8f,#4db8ac)">📈</span>日均产量</div>
-  <div class="value">27,030</div>
+  <div class="value">26,997</div>
   <div class="unit">个/天</div>
   <div class="trend">
     <span class="vs">上周 21,414</span>
-    <span class="delta up">▲ +26.2%</span>
+    <span class="delta up">▲ +26.1%</span>
   </div>
   <canvas class="spark" id="sp4"></canvas>
 </div>
 <div class="kpi k-havg">
   <div class="label"><span class="ico" style="background:linear-gradient(135deg,#b5485f,#d56b85)">⚡</span>日均工时</div>
-  <div class="value">143.15</div>
+  <div class="value">148.39</div>
   <div class="unit">h/天</div>
   <div class="trend">
     <span class="vs">上周 135.83</span>
-    <span class="delta up">▲ +5.4%</span>
+    <span class="delta up">▲ +9.2%</span>
   </div>
   <canvas class="spark" id="sp5"></canvas>
 </div></div>
@@ -289,7 +289,7 @@ table.dt .amber{color:var(--amber);font-weight:700;}
       <div class="card-body"><div class="chart-box tall"><canvas id="trendChart"></canvas></div></div>
     </div>
     <div class="card">
-      <div class="card-head"><span class="bar"></span><h3>本周型号产量分布</h3><span class="sub">3 个型号</span></div>
+      <div class="card-head"><span class="bar"></span><h3>本周型号产量分布</h3><span class="sub">4 个型号</span></div>
       <div class="card-body"><div class="chart-box tall"><canvas id="modelChart"></canvas></div></div>
     </div>
   </div>
@@ -322,10 +322,10 @@ table.dt .amber{color:var(--amber);font-weight:700;}
           <tbody id="modelTbody"></tbody>
           <tfoot>
             <tr class="total-row">
-              <td colspan="3">合计（型号：3）</td>
-              <td id="modelTotalQty">135,151</td>
-              <td id="modelTotalHours">715.77</td>
-              <td id="modelTotalUPH">188.8</td>
+              <td colspan="3">合计（型号：4）</td>
+              <td id="modelTotalQty">161,984</td>
+              <td id="modelTotalHours">890.32</td>
+              <td id="modelTotalUPH">181.9</td>
               <td>—</td>
             </tr>
           </tfoot>
@@ -361,12 +361,12 @@ table.dt .amber{color:var(--amber);font-weight:700;}
 
 </div>
 <script>
-const TREND = {"labels": ["W46", "W47", "W48", "W49", "W50", "W51"], "output": [56011, 140693, 147523, 73434, 128485, 135151], "hours": [355.44, 838.93, 862.41, 322.0, 815.0, 715.77], "people": [24, 31, 28, 14, 33, 27], "uph": [157.6, 167.7, 171.1, 228.1, 157.7, 188.8]};
-const MODELS = [{"name": "CA151910LC", "batch": "2648503H", "qty": 2200, "hrs": 16.5, "uph": 133.3, "target": 200.0, "rate": 0.67}, {"name": "M63029250a", "batch": "2648408X", "qty": 6200, "hrs": 27.79, "uph": 223.1, "target": 200.0, "rate": 1.12}, {"name": "M65029380A", "batch": "2648405X", "qty": 126751, "hrs": 671.48, "uph": 188.8, "target": 191.8, "rate": 0.98}];
-const DAILY = [{"d": "12/14 周一", "qty": 33871, "ppl": 0, "cum": 33871}, {"d": "12/15 周二", "qty": 26714, "ppl": 0, "cum": 60585}, {"d": "12/16 周三", "qty": 20860, "ppl": 0, "cum": 81445}, {"d": "12/17 周四", "qty": 32823, "ppl": 0, "cum": 114268}, {"d": "12/18 周五", "qty": 20883, "ppl": 0, "cum": 135151}];
-const RANK = [{"n": "曹鑫慧", "q": 8818, "h": 35.74, "u": 246.7, "s": 99.6, "au": 246.7}, {"n": "普天慧", "q": 7249, "h": 29.08, "u": 249.3, "s": 89.3, "au": 249.3}, {"n": "鲍倩倩", "q": 6648, "h": 27.92, "u": 238.1, "s": 83.4, "au": 238.1}, {"n": "宋雨晓", "q": 6996, "h": 37.07, "u": 188.7, "s": 77.9, "au": 188.7}, {"n": "刘晓艳", "q": 6305, "h": 29.08, "u": 216.8, "s": 77.7, "au": 216.8}, {"n": "黄艳", "q": 6449, "h": 30.67, "u": 210.3, "s": 77.6, "au": 210.3}, {"n": "王娟", "q": 6025, "h": 27.75, "u": 217.1, "s": 75.8, "au": 217.1}, {"n": "张兵妮", "q": 6239, "h": 33.9, "u": 184.0, "s": 72.0, "au": 184.0}, {"n": "张曼", "q": 6465, "h": 37.07, "u": 174.4, "s": 72.0, "au": 174.4}, {"n": "李瑶", "q": 5792, "h": 30.67, "u": 188.8, "s": 69.7, "au": 188.8}];
-const YIELDS = [{"mat": "固定环", "inp": 2221, "rate": 0.9905, "bad_in": 21, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "塞管", "inp": 11045, "rate": 0.9668, "bad_in": 367, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "套管针", "inp": 142071, "rate": 0.9513, "bad_in": 6680, "bad_op": 240, "bad_mac": 0, "warn": false}, {"mat": "海绵", "inp": 98562, "rate": 0.9737, "bad_in": 2590, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "纸塑袋", "inp": 34955, "rate": 0.9486, "bad_in": 1768, "bad_op": 28, "bad_mac": 0, "warn": false}, {"mat": "纸盒", "inp": 2748, "rate": 0.9749, "bad_in": 68, "bad_op": 1, "bad_mac": 0, "warn": false}, {"mat": "纸箱", "inp": 75, "rate": 1.0, "bad_in": 0, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "铝箔袋", "inp": 13379, "rate": 0.9842, "bad_in": 143, "bad_op": 69, "bad_mac": 0, "warn": false}];
-window.SPARK_DATA = [[56011, 140693, 147523, 73434, 128485, 135151], [355.44, 838.93, 862.41, 322.0, 815.0, 715.77], [135151, 135151, 135151, 135151, 135151, 135151], [24, 31, 28, 14, 33, 27], [56011, 140693, 147523, 73434, 128485, 135151], [355.44, 838.93, 862.41, 322.0, 815.0, 715.77]];
+const TREND = {"labels": ["W46", "W47", "W48", "W49", "W50", "W51"], "output": [56011, 140693, 147523, 73434, 128485, 161984], "hours": [355.44, 838.93, 862.41, 322.0, 815.0, 890.32], "people": [24, 31, 28, 14, 33, 27], "uph": [157.6, 167.7, 171.1, 228.1, 157.7, 181.9]};
+const MODELS = [{"name": "C2122160Lc", "batch": "2627508H", "qty": 4926, "hrs": 55.5, "uph": 88.8, "target": 160.0, "rate": 0.55}, {"name": "CA151910LC", "batch": "2648503H", "qty": 2200, "hrs": 16.5, "uph": 133.3, "target": 200.0, "rate": 0.67}, {"name": "M63029250a", "batch": "2648408X", "qty": 6200, "hrs": 27.79, "uph": 223.1, "target": 200.0, "rate": 1.12}, {"name": "M65029380A", "batch": "2648405X", "qty": 148658, "hrs": 790.53, "uph": 188.0, "target": 187.1, "rate": 1.0}];
+const DAILY = [{"d": "12/14 周一", "qty": 33871, "ppl": 0, "cum": 33871}, {"d": "12/15 周二", "qty": 26714, "ppl": 0, "cum": 60585}, {"d": "12/16 周三", "qty": 20860, "ppl": 0, "cum": 81445}, {"d": "12/17 周四", "qty": 32823, "ppl": 0, "cum": 114268}, {"d": "12/18 周五", "qty": 20883, "ppl": 0, "cum": 135151}, {"d": "12/19 周六", "qty": 26833, "ppl": 0, "cum": 161984}];
+const RANK = [{"n": "曹鑫慧", "q": 10228, "h": 43.24, "u": 236.5, "s": 97.2, "au": 236.5}, {"n": "普天慧", "q": 8950, "h": 35.16, "u": 254.6, "s": 92.5, "au": 254.6}, {"n": "鲍倩倩", "q": 7988, "h": 35.42, "u": 225.5, "s": 82.3, "au": 225.5}, {"n": "刘晓艳", "q": 7650, "h": 35.16, "u": 217.6, "s": 79.1, "au": 217.6}, {"n": "王娟", "q": 7497, "h": 33.83, "u": 221.6, "s": 78.8, "au": 221.6}, {"n": "宋雨晓", "q": 8072, "h": 44.57, "u": 181.1, "s": 75.8, "au": 181.1}, {"n": "黄艳", "q": 7584, "h": 38.17, "u": 198.7, "s": 75.7, "au": 198.7}, {"n": "张兵妮", "q": 7541, "h": 41.23, "u": 182.9, "s": 73.0, "au": 182.9}, {"n": "张曼", "q": 7401, "h": 44.57, "u": 166.1, "s": 69.5, "au": 166.1}, {"n": "李瑶", "q": 6756, "h": 38.17, "u": 177.0, "s": 67.4, "au": 177.0}];
+const YIELDS = [{"mat": "固定环", "inp": 7175, "rate": 0.9932, "bad_in": 49, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "塞管", "inp": 11045, "rate": 0.9668, "bad_in": 367, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "套管针", "inp": 170282, "rate": 0.9513, "bad_in": 8050, "bad_op": 248, "bad_mac": 0, "warn": false}, {"mat": "海绵", "inp": 120939, "rate": 0.9747, "bad_in": 3060, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "纸塑袋", "inp": 46266, "rate": 0.9555, "bad_in": 2028, "bad_op": 31, "bad_mac": 0, "warn": false}, {"mat": "纸盒", "inp": 4136, "rate": 0.9698, "bad_in": 124, "bad_op": 1, "bad_mac": 0, "warn": false}, {"mat": "纸箱", "inp": 96, "rate": 1.0, "bad_in": 0, "bad_op": 0, "bad_mac": 0, "warn": false}, {"mat": "铝箔袋", "inp": 19604, "rate": 0.9656, "bad_in": 600, "bad_op": 75, "bad_mac": 0, "warn": false}];
+window.SPARK_DATA = [[56011, 140693, 147523, 73434, 128485, 161984], [355.44, 838.93, 862.41, 322.0, 815.0, 890.32], [161984, 161984, 161984, 161984, 161984, 161984], [24, 31, 28, 14, 33, 27], [56011, 140693, 147523, 73434, 128485, 161984], [355.44, 838.93, 862.41, 322.0, 815.0, 890.32]];
 
 /* ---------- KPI Sparkline ---------- */
 const C = {navy:'#1A3A5C',blue:'#2E6DA4',mid:'#3A7ABF',red:'#C00000',green:'#008000',amber:'#c77000',grid:'#e6ebf2',text:'#2a3543',muted:'#8a97a8',palette:['#2E6DA4','#3A7ABF','#5b9bd5','#7fb3dd','#9bc8e6','#c5dcec','#e0863a','#b5485f','#2a9d8f','#7a5be0']};
